@@ -13,7 +13,7 @@ use crate::{common::WorkerMessage, settings::Settings};
 const API_BASE: &str = "https://api.aleeva.io";
 
 thread_local! {
-    static CLIENT: ureq::Agent = ureq::agent();
+    static CLIENT: ureq::Agent = ureq::AgentBuilder::new().max_idle_connections(0).build();
 }
 
 /// A Discord server or channel as returned by the Aleeva API.
